@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  ortho-ai
+
+  Sample SAM Template for ortho-ai
+
+Globals:
+  Function:
+    Timeout: 30
+
+Resources:
+  OrthoAiApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/ortho-ai-api/
+      Handler: app.lambdaHandler
+      Runtime: nodejs20.x
+      Architectures:
+        - x86_64
+      Events:
+        OrthoAiApi:
+          Type: Api
+          Properties:
+            Path: /ortho-ai/{param}
+            Method: post
+
+  BusinessAnalyzerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/business-analyzer/
+      Handler: app.lambdaHandler
+      Runtime: nodejs20.x
+      Architectures:
+        - x86_64
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowMethods: ["GET", "POST"]
+          AllowHeaders: ["*"]
+          AllowOrigins: ["*"]
+
+Outputs:
+  OrthoAiApi:
+    Description: "API Gateway endpoint URL for Prod stage for Ortho Ai function"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/ortho-ai/"
+  OrthoAiApiFunction:
+    Description: "Ortho Ai Lambda Function ARN"
+    Value: !GetAtt OrthoAiApiFunction.Arn
+  OrthoAiApiFunctionIamRole:
+    Description: "Implicit IAM Role created for Ortho Ai function"
+    Value: !GetAtt OrthoAiApiFunctionRole.Arn
+  BusinessAnalyzerFunctionUrl:
+    Description: "API Gateway endpoint URL for Prod stage for Business Analyzer function"
+    Value: !GetAtt BusinessAnalyzerFunctionUrl.FunctionUrl
+  BusinessAnalyzerFunctionIamRole:
+    Description: "Implicit IAM Role created for Business Analyzer function"
+    Value: !GetAtt BusinessAnalyzerFunctionRole.Arn
