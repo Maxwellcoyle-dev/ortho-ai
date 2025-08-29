@@ -11,7 +11,20 @@
  *
  */
 
+import getDriveClient from "./utilities/google-auth.mjs";
+import exportFile from "./utilities/export-file.mjs";
+
+// const agentDriveId = "0AFTUOE02AsndUk9PVA";
+const fileId = "1pf4eiwfogkQLPi8iD2EtOmhO1iRmfFzAHdfkjRGLlY8";
+
 export const lambdaHandler = async (event, context) => {
+  console.log("Business Analyzer -- START");
+  console.log("event: ", event);
+  const driveClient = await getDriveClient();
+
+  const file = await exportFile(driveClient, fileId);
+  console.log("file: ", file);
+
   const response = {
     statusCode: 200,
     body: JSON.stringify({

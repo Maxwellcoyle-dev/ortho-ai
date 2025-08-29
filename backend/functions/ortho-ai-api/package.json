@@ -1,8 +1,9 @@
 {
-  "name": "hello_world",
+  "name": "ortho-ai-api",
   "version": "1.0.0",
-  "description": "hello world sample for NodeJS",
-  "main": "app.js",
+  "description": "ortho ai api sample for NodeJS",
+  "main": "app.mjs",
+  "type": "module",
   "repository": "https://github.com/awslabs/aws-sam-cli/tree/develop/samcli/local/init/templates/cookiecutter-aws-sam-hello-nodejs",
   "author": "SAM CLI",
   "license": "MIT",
